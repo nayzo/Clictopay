@@ -1,0 +1,8 @@
+parameters:
+    level: max
+    phpVersion: 70200
+    paths:
+        - src
+    excludePaths:
+        analyse:
+            - src/PrestaShop

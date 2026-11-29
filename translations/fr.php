@@ -1,20 +1,73 @@
 <?php
 
+/*
+ * (c) Ala Eddine Khefifi <alakfpro@gmail.com>
+ * Distributed under the BSD terms in LICENSE.
+ */
+
 global $_MODULE;
-$_MODULE = array();
-$_MODULE['<{clictopay}prestashop>clictopay_5c2f72c4b97d8417e71d052bcd50cf28'] = 'Ce module vous permet d\'accepter des paiements en ligne basé sur le SPS Clictopay SMT, Développé par Ala Eddine Khefifi. Email: alakhefifi@gmail.com';
-$_MODULE['<{clictopay}prestashop>clictopay_fa214007826415a21a8456e3e09f999d'] = 'Etes-vous sûr que vous voulez supprimer vos informations?';
-$_MODULE['<{clictopay}prestashop>clictopay_b624b2f854c0d5ec3977679b8acf8598'] = 'les champs URL et Affilie doivent être configurés pour utiliser ce module correctement.';
-$_MODULE['<{clictopay}prestashop>clictopay_4402acab1c8f90dcf4a31dc96833bd86'] = 'Aucun devise activé pour ce module';
-$_MODULE['<{clictopay}prestashop>clictopay_3fa2d0ca65dc0f704e02a182fea7b213'] = 'Le paiement ne peut être exécuté sur le serveur local';
-$_MODULE['<{clictopay}prestashop>clictopay_0371266fa38bd7f39045b4ecb19a7b0d'] = 'Le champ URL est vide!';
-$_MODULE['<{clictopay}prestashop>clictopay_94e32577b0ae42bf51d062cb481c23af'] = 'Le champ Affilie est vide!';
-$_MODULE['<{clictopay}prestashop>clictopay_c888438d14855d7d96a2724ee9c306bd'] = 'Paramètres mis à jour';
-$_MODULE['<{clictopay}prestashop>clictopay_302d0da25bb09306324845f25c166c3c'] = 'Info Clictopay SMT';
-$_MODULE['<{clictopay}prestashop>clictopay_d7e63a2cbdd3cc510c4e7080fffc7c77'] = 'Entrez les informations de configuration pour Clictopay SMT';
-$_MODULE['<{clictopay}prestashop>clictopay_48c904e96f4d349e0b1abb8e9f10767b'] = 'Lien vers le site de paiement Clictopay SMT';
-$_MODULE['<{clictopay}prestashop>clictopay_bb166feff34b74fef81127259160c93a'] = 'Affilie';
-$_MODULE['<{clictopay}prestashop>clictopay_b17f3f4dcf653a5776792498a9b44d6a'] = 'Mettre à jour';
-$_MODULE['<{clictopay}prestashop>validation_e2b7dec8fa4b498156dfee6e4c84b156'] = 'Ce mode de paiement n\'est pas disponible.';
-$_MODULE['<{clictopay}prestashop>infos_03981556323dde9b096933c54c721594'] = 'Ce module vous permet d\'accepter les paiements en ligne par SPS Clictopay SMT.';
-$_MODULE['<{clictopay}prestashop>payment_d7e11762e2b2c2255bc37dcb039b9dcd'] = 'Paiement par carte bancaire';
+if (!is_array($_MODULE)) {
+    $_MODULE = [];
+}
+
+foreach ([
+    'clictopay' => [
+        'Accept hosted card payments with ClicToPay.' => 'Acceptez les paiements par carte sur la page sécurisée ClicToPay.',
+        'Uninstalling deletes ClicToPay settings and transaction history. Continue?' => 'La désinstallation supprime les réglages et l’historique des transactions ClicToPay. Continuer ?',
+        'Pay by card with ClicToPay' => 'Payer par carte avec ClicToPay',
+        'You do not have permission to configure ClicToPay.' => 'Vous n’avez pas l’autorisation de configurer ClicToPay.',
+        'Select a single shop to manage its ClicToPay settings.' => 'Sélectionnez une seule boutique pour gérer ses réglages ClicToPay.',
+        'You do not have access to this shop.' => 'Vous n’avez pas accès à cette boutique.',
+        'Invalid security token. Reload the page and try again.' => 'Jeton de sécurité invalide. Rechargez la page et réessayez.',
+        'Check the settings. Enter a password when configuring or changing the merchant account or environment.' => 'Vérifiez les réglages. Saisissez un mot de passe lors de la configuration ou d’un changement de compte marchand ou d’environnement.',
+        'Unsupported currency.' => 'Devise non prise en charge.',
+        'ClicToPay settings could not be saved.' => 'Impossible d’enregistrer les réglages ClicToPay.',
+        'ClicToPay settings saved.' => 'Réglages ClicToPay enregistrés.',
+        'ClicToPay denied access. Check the saved credentials and environment.' => 'ClicToPay a refusé l’accès. Vérifiez les identifiants enregistrés et l’environnement.',
+        'ClicToPay reported that the test order does not exist. No charge was attempted.' => 'ClicToPay indique que la commande de test n’existe pas. Aucun débit n’a été tenté.',
+        'ClicToPay responded, but the saved credentials could not be verified.' => 'ClicToPay a répondu, mais les identifiants enregistrés n’ont pas pu être vérifiés.',
+        'Connection test failed. Check the saved settings and server connectivity.' => 'Le test de connexion a échoué. Vérifiez les réglages enregistrés et la connexion du serveur.',
+        'You do not have permission to verify this payment.' => 'Vous n’avez pas l’autorisation de vérifier ce paiement.',
+        'The gateway payment status could not be verified.' => 'Impossible de vérifier le statut du paiement auprès de la passerelle.',
+        'The gateway payment details do not match this transaction.' => 'Les données fournies par la passerelle ne correspondent pas à cette transaction.',
+        'Your payment is not yet confirmed. If your bank shows a charge, do not pay again.' => 'Votre paiement n’est pas encore confirmé. Si votre banque indique un débit, ne payez pas à nouveau.',
+        'Your payment was declined. You can try again.' => 'Votre paiement a été refusé. Vous pouvez réessayer.',
+        'Your payment was cancelled. You can try again.' => 'Votre paiement a été annulé. Vous pouvez réessayer.',
+        'The gateway reports that this payment was refunded.' => 'La passerelle indique que ce paiement a été remboursé.',
+        'This payment link is invalid or does not belong to your current session.' => 'Ce lien de paiement est invalide ou ne correspond pas à votre session.',
+        'This payment requires verification. Contact the shop before paying again.' => 'Ce paiement nécessite une vérification. Contactez la boutique avant de payer à nouveau.',
+        'ClicToPay is temporarily unavailable. If you already attempted payment, check with the shop before paying again.' => 'ClicToPay est temporairement indisponible. Si vous avez déjà tenté de payer, contactez la boutique avant de réessayer.',
+        'Registered, unpaid' => 'Enregistré, non payé',
+        'Pre-authorized' => 'Préautorisé',
+        'Authorized and paid' => 'Autorisé et payé',
+        'Cancelled' => 'Annulé',
+        'Refunded' => 'Remboursé',
+        'Cardholder authentication in progress' => 'Authentification du titulaire de la carte en cours',
+        'Declined' => 'Refusé',
+        'Unknown gateway status' => 'Statut inconnu de la passerelle',
+    ],
+    'settings' => [
+        'Environment' => 'Environnement', 'Test' => 'Test', 'Production' => 'Production',
+        'Merchant login' => 'Identifiant marchand', 'Merchant password' => 'Mot de passe marchand',
+        'Leave blank to keep the saved password.' => 'Laissez ce champ vide pour conserver le mot de passe enregistré.',
+        'Payment page language' => 'Langue de la page de paiement', 'French' => 'Français', 'English' => 'Anglais',
+        'Allowed currencies' => 'Devises autorisées',
+        'Also enable these currencies in the PrestaShop payment preferences.' => 'Activez également ces devises dans les préférences de paiement PrestaShop.',
+        'Paid order status' => 'Statut de commande payée', 'Debug log' => 'Journal de débogage',
+        'Save' => 'Enregistrer', 'Test saved connection' => 'Tester la connexion enregistrée',
+        'Reconciliation' => 'Rapprochement',
+        'Send an HTTPS POST to the URL below with the X-Clictopay-Token header. Keep the token private.' => 'Envoyez une requête HTTPS POST à l’URL ci-dessous avec l’en-tête X-Clictopay-Token. Gardez le jeton confidentiel.',
+        'Cron URL' => 'URL du cron', 'Cron token' => 'Jeton du cron', 'Show token' => 'Afficher le jeton',
+    ],
+    'admin-order' => [
+        'Payment attempt' => 'Tentative de paiement', 'Last gateway status' => 'Dernier statut de la passerelle',
+        'Last status check attempt (UTC)' => 'Dernière tentative de vérification (UTC)',
+        'Verify gateway status' => 'Vérifier le statut du paiement',
+    ],
+    'confirmation' => ['Your ClicToPay payment was confirmed.' => 'Votre paiement ClicToPay a été confirmé.'],
+    'order-back' => ['Back to order' => 'Retour à la commande'],
+] as $source => $strings) {
+    foreach ($strings as $original => $translation) {
+        $_MODULE['<{clictopay}prestashop>'.$source.'_'.md5($original)] = $translation;
+    }
+}

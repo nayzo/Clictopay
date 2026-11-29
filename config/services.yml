@@ -1,0 +1,4 @@
+services:
+  clictopay.command.reconcile:
+    class: Nayzo\Clictopay\PrestaShop\ReconcileCommand
+    tags: [{ name: 'console.command', command: 'clictopay:reconcile' }]

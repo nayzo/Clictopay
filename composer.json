@@ -1,0 +1,25 @@
+{
+    "name": "nayzo/clictopay",
+    "description": "ClicToPay hosted payments for PrestaShop",
+    "type": "prestashop-module",
+    "license": "BSD-3-Clause-Modification",
+    "authors": [
+        {"name": "Ala Eddine Khefifi", "email": "alakfpro@gmail.com", "homepage": "https://github.com/nayzo"}
+    ],
+    "require": {
+        "php": ">=7.2",
+        "ext-curl": "*",
+        "ext-json": "*",
+        "ext-openssl": "*"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "phpstan/phpstan": "^2.1.33",
+        "phpunit/phpunit": "^9.6.34 || ^10.5.62 || ^11.5.55 || ^12.5.14"
+    },
+    "autoload": {
+        "psr-4": {"Nayzo\\Clictopay\\": "src/"},
+        "exclude-from-classmap": ["/src/PrestaShop/"]
+    },
+    "config": {"sort-packages": true}
+}
