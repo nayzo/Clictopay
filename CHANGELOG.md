@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.1
+
+- Short, step by step README in French, with an English version in `README.en.md`. Both are included in the release ZIP.
+
 ## 2.0.0
 
 - Replace the legacy SMT integration with the ClicToPay REST hosted payment flow for PrestaShop 1.7.8, 8 and 9.

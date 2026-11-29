@@ -27,7 +27,7 @@ class Clictopay extends PaymentModule
     {
         $this->name = 'clictopay';
         $this->tab = 'payments_gateways';
-        $this->version = '2.0.0';
+        $this->version = '2.0.1';
         $this->author = 'Ala Eddine Khefifi';
         $this->ps_versions_compliancy = ['min' => '1.7.8.0', 'max' => '9.99.99'];
         $this->bootstrap = true;
