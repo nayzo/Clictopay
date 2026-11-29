@@ -8,7 +8,7 @@ destination=$(realpath "$destination")
 stage=$(mktemp -d)
 trap 'rm -r -- "$stage"' EXIT
 mkdir "$stage/clictopay"
-cp -R clictopay.php config.xml composer.json LICENSE README.md CHANGELOG.md logo.png \
+cp -R clictopay.php config.xml composer.json LICENSE README.md README.en.md CHANGELOG.md logo.png \
     config controllers logos src translations upgrade views "$stage/clictopay/"
 
 python3 - "$stage/clictopay/composer.json" <<'PY'
