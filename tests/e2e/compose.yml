@@ -1,0 +1,42 @@
+services:
+  db:
+    image: mysql:8.0
+    command: --default-authentication-plugin=mysql_native_password
+    environment:
+      MYSQL_ROOT_PASSWORD: local-fixture-root
+      MYSQL_DATABASE: prestashop
+      MYSQL_USER: prestashop
+      MYSQL_PASSWORD: local-fixture-db
+    healthcheck:
+      test: [CMD, mysqladmin, ping, -h, 127.0.0.1, --silent]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+  shop:
+    image: prestashop/prestashop:${PS_TAG:-8}
+    command: [sh, /fixtures/shop.sh]
+    environment:
+      CLICTOPAY_PS_TAG: ${PS_TAG:-8}
+      DB_SERVER: db
+      DB_NAME: prestashop
+      DB_USER: prestashop
+      DB_PASSWD: local-fixture-db
+      DB_PREFIX: ps_
+      PS_INSTALL_AUTO: '1'
+      PS_INSTALL_DB: '0'
+      PS_DOMAIN: shop.test
+      PS_FOLDER_ADMIN: control-panel
+      PS_FOLDER_INSTALL: install-dev
+      PS_LANGUAGE: en
+      PS_COUNTRY: us
+      PS_ENABLE_SSL: '0'
+      ADMIN_MAIL: admin@example.test
+      ADMIN_PASSWD: LocalFixtureOnly123!
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - '127.0.0.1::80'
+    volumes:
+      - ${MODULE_DIR:?Build the module with run.sh}:/var/www/html/modules/clictopay
+      - ./:/fixtures:ro

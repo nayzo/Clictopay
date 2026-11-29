@@ -1,14 +1,13 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="UTF-8"?>
 <module>
     <name>clictopay</name>
-    <displayName><![CDATA[Clictopay]]></displayName>
-    <version><![CDATA[1.4.1]]></version>
-    <description>
-        <![CDATA[This module allows you to accept online payments based on the SPS Clictopay SMT, It&#039;s developed by Ala Eddine Khefifi. Email: alakhefifi@gmail.com]]></description>
-    <author><![CDATA[Ala Eddine Khefifi]]></author>
-    <tab><![CDATA[payments_gateways]]></tab>
-    <confirmUninstall><![CDATA[Are you sure you want to delete your details ?]]></confirmUninstall>
+    <displayName>ClicToPay</displayName>
+    <version>2.0.0</version>
+    <description>Accept hosted card payments with ClicToPay.</description>
+    <author>Ala Eddine Khefifi</author>
+    <!-- Contact: Ala Eddine Khefifi &lt;alakfpro@gmail.com&gt; -->
+    <tab>payments_gateways</tab>
+    <confirmUninstall>Uninstalling deletes ClicToPay settings and transaction history. Continue?</confirmUninstall>
     <is_configurable>1</is_configurable>
-    <need_instance>1</need_instance>
-    <limited_countries></limited_countries>
+    <need_instance>0</need_instance>
 </module>
