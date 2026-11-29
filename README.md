@@ -81,10 +81,6 @@ La mise à jour supprime les anciens points d'entrée, même quand le ZIP est d�
 
 **Que faut-il confirmer avec SMT ?** Les codes de statut et d'erreur, les champs obligatoires, les devises activées, le domaine exact du formulaire hébergé et le comportement du retour navigateur pour votre compte. Ce module vise le paiement en une phase ; il ne gère ni la capture séparée, ni les paiements partiels, ni le déclenchement de remboursements.
 
-## Développement
-
-Lancez `composer update` puis `vendor/bin/phpunit` avec PHP 8.1 ou plus. PHPStan vérifie la logique de paiement autonome à son niveau maximal. Utilisez `bash tests/e2e/run.sh` avec Docker Compose, Python 3, `zip` et `unzip` pour lancer les tests d'intégration sur les images officielles de PrestaShop et MySQL 8. Construisez l'archive installable avec `bash scripts/package.sh`. Aucun identifiant marchand n'est nécessaire pour les tests.
-
 ## Auteur
 
 **Ala Eddine Khefifi** <[alakfpro@gmail.com](mailto:alakfpro@gmail.com)> · [GitHub](https://github.com/nayzo) · [LinkedIn](https://www.linkedin.com/in/alaeddinekhefifi/)
