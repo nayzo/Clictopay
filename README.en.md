@@ -81,10 +81,6 @@ The upgrade removes legacy endpoints even when the ZIP is unpacked over the old 
 
 **What do I need to confirm with SMT?** Confirm the status/error codes, required fields, enabled currencies, exact hosted form domain and the browser return behavior for your account. This module targets one-phase payments; it does not support separate capture, partial payments or refund initiation.
 
-## Development
-
-Run `composer update` and `vendor/bin/phpunit` on PHP 8.1+. PHPStan checks the standalone payment logic at its maximum level. Use `bash tests/e2e/run.sh` with Docker Compose, Python 3, `zip` and `unzip` to run integration tests against official PrestaShop images and MySQL 8. Build the installable archive with `bash scripts/package.sh`. No merchant credentials are needed for the tests.
-
 ## Author
 
 **Ala Eddine Khefifi** <[alakfpro@gmail.com](mailto:alakfpro@gmail.com)> · [GitHub](https://github.com/nayzo) · [LinkedIn](https://www.linkedin.com/in/alaeddinekhefifi/)
