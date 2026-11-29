@@ -1,3 +1,5 @@
+<p align="center"><img src="logos/clic.jpg" alt="ClicToPay" height="59"></p>
+
 Clictopay SMT
 =====================
 
