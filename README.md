@@ -1,12 +1,17 @@
 Clictopay SMT
 =====================
 
+> [!CAUTION]
+> **This module is no longer maintained and must not be used in production.**
+> A security flaw in the payment callback can let an order be validated without a real payment. The module also targets PrestaShop 1.5 and 1.6 and the legacy SMT payment protocol.
+>
+> **Ce module n'est plus maintenu et ne doit pas être utilisé en production.**
+> Une faille de sécurité dans le retour de paiement peut permettre de valider une commande sans paiement réel. Le module cible aussi PrestaShop 1.5 et 1.6 et l'ancien protocole de paiement SMT.
+
 **Clictopay SMT** est un module **Prestashop** de paiement en ligne pour **SPS Monétique Tunisie**.
 
 
 **Caractéristiques et fonctionnalités du module Clictopay SMT** :
-
-- Rapide, performant et totalement sécurisé
 
 - Bilingue ``FR`` et ``EN``
 
