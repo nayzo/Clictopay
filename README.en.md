@@ -9,9 +9,12 @@
 
 🇫🇷 [Version française](README.md) · 🇬🇧 English
 
-Online card payment module for **PrestaShop**, with **[ClicToPay](https://www.clictopay.com)** by Société Monétique Tunisie (SMT).
+Online card payment module for **PrestaShop**, with **ClicToPay** by [Monétique Tunisie](https://monetiquetunisie.com) (SMT).
 
 The customer pays on ClicToPay's secure page. The module then checks the payment with ClicToPay before confirming the order.
+
+> [!IMPORTANT]
+> **This module has not been tested on the live ClicToPay gateway yet**, because no merchant test account was available. It was tested on PrestaShop 1.7.8, 8 and 9 with a simulated gateway. Before going live, test a payment and a payment recovery with your own ClicToPay test account.
 
 ## Features
 
@@ -56,23 +59,40 @@ Then click **Test saved connection**: the module checks your credentials without
 
 If a customer pays and closes the page before coming back to the shop, the module finds the payment and creates the order. Schedule this check every 5 minutes. The **Cron URL** and **Cron token** are shown in the **Reconciliation** section of the configuration.
 
-Example cron job:
-
-```sh
-*/5 * * * * curl -s -X POST -H "X-Clictopay-Token: YOUR_TOKEN" https://www.your-shop.tn/module/clictopay/cron
-```
-
-On PrestaShop 8 and 9, you can also use the command:
+**PrestaShop 8 and 9** (recommended, no token needed), as the shop user:
 
 ```sh
 */5 * * * * cd /path/to/prestashop && php bin/console clictopay:reconcile
 ```
 
+**PrestaShop 1.7.8**: save the token in a private file outside the web folder. Never put it in a URL or directly in the command.
+
+1. Create `/home/shop/clictopay-header.txt` with this single line:
+
+   ```text
+   X-Clictopay-Token: YOUR_TOKEN
+   ```
+
+2. Make it readable only by the cron user:
+
+   ```sh
+   chmod 600 /home/shop/clictopay-header.txt
+   ```
+
+3. Add the cron job, using the **Cron URL** shown in the module:
+
+   ```sh
+   */5 * * * * curl --fail --silent --show-error --max-time 75 --header @/home/shop/clictopay-header.txt --data 'hours=24&limit=2' 'https://www.your-shop.tn/module/clictopay/cron'
+   ```
+
+Monitor cron errors: they can mean that a payment needs to be checked.
+
 ## Going live
 
-1. Place a complete test order in **Test** mode.
-2. Switch the environment to **Production** and enter your production credentials.
-3. Click **Test saved connection**, then make a first real payment with a small amount.
+1. In **Test** mode, place a complete order.
+2. Make another test payment, close the page before returning to the shop, and check that the cron creates the order.
+3. Check that no payment is pending, then switch the environment to **Production** and enter your production credentials.
+4. Click **Test saved connection**, then make a first real payment with a small amount.
 
 No URL needs to be declared to ClicToPay: the module sends the return addresses with each payment.
 
@@ -85,7 +105,13 @@ Check that the shop runs on HTTPS, that the credentials are saved and that the c
 Wait for the next cron run. If the cart changed between the payment and the check, the module does not create the order automatically: check the payment in your ClicToPay merchant area. On an existing order, the check button shows the ClicToPay status.
 
 **I'm upgrading from 1.x.**
-Upload the new `clictopay.zip` over the old module: the upgrade removes the old code. Then enter your REST API credentials. Stop using 1.x, which had a security flaw.
+Stop using 1.x, which had a security flaw. To move to version 2:
+
+1. Check your old payments: the upgrade **deletes the old transaction table** (your orders are kept).
+2. Back up the database and files, then disable the old module.
+3. Upgrade a **staging shop** first: upload the new `clictopay.zip` and run the module upgrade.
+4. Check that `controllers/front/smtcontrol.php` and `payment.php` are gone from the module folder, then clear the PrestaShop and PHP caches.
+5. Enter your REST API credentials and test a payment before doing the same on your live shop.
 
 ## Author
 
